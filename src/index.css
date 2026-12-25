@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #12101a;
+  color: #f8f7ff;
+  font-family: 'VT323', monospace;
+  -webkit-font-smoothing: antialiased;
+  min-width: 0;
+}
+
+::selection {
+  background: #ff5d8f;
+  color: #12101a;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(248, 247, 255, 0.05) 0px,
+    rgba(248, 247, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.cursor-blink {
+  animation: pixel-blink 800ms steps(2, end) infinite;
+}
+
+.card-enter {
+  animation: card-enter 260ms steps(5, end);
+}
+
+.note-flip {
+  animation: note-flip 180ms steps(3, end);
+}
+
+.pixel-hover {
+  transition:
+    transform 80ms steps(2, end),
+    border-color 80ms steps(2, end),
+    color 80ms steps(2, end),
+    background-color 80ms steps(2, end);
+}
+
+.pixel-hover:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  border-color: #ffd166;
+}
+
+.pixel-hover:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #09080e;
+}
+
+.focus-pixel:focus-visible {
+  outline: 2px dashed #ffd166;
+  outline-offset: 2px;
+}
+
+.instagram-embed-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  overflow: hidden;
+}
+
+.instagram-embed-wrap .instagram-media,
+.instagram-embed-wrap .instagram-media-rendered,
+.instagram-embed-wrap iframe {
+  margin: 0 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.pixel-decor-dots {
+  position: relative;
+  isolation: isolate;
+}
+
+.pixel-decor-dots::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(248, 247, 255, 0.045) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.pixel-decor-corners {
+  position: relative;
+  --pixel-decor-inset: 4px;
+  --pixel-decor-arm: 10px;
+}
+
+.pixel-decor-corners::before,
+.pixel-decor-corners::after {
+  content: '';
+  position: absolute;
+  left: var(--pixel-decor-inset);
+  right: var(--pixel-decor-inset);
+  height: var(--pixel-decor-arm);
+  pointer-events: none;
+  color: rgba(255, 209, 102, 0.5);
+  background-repeat: no-repeat;
+  background-size:
+    var(--pixel-decor-arm) 2px,
+    2px var(--pixel-decor-arm),
+    var(--pixel-decor-arm) 2px,
+    2px var(--pixel-decor-arm);
+}
+
+.pixel-decor-corners::before {
+  top: var(--pixel-decor-inset);
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-position:
+    left top,
+    left top,
+    right top,
+    right top;
+}
+
+.pixel-decor-corners::after {
+  bottom: var(--pixel-decor-inset);
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-position:
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom;
+}
+
+.pixel-decor-divider {
+  position: relative;
+  --pixel-decor-inset: 4px;
+}
+
+.pixel-decor-divider::after {
+  content: '';
+  position: absolute;
+  left: var(--pixel-decor-inset);
+  right: var(--pixel-decor-inset);
+  bottom: 2px;
+  height: 2px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 209, 102, 0.5) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+@media (max-width: 639px) {
+  .pixel-decor-corners,
+  .pixel-decor-divider {
+    --pixel-decor-inset: 2px;
+    --pixel-decor-arm: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-decor-dots::before,
+  .pixel-decor-corners::before,
+  .pixel-decor-corners::after,
+  .pixel-decor-divider::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes pixel-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes note-flip {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 639px) {
+  .shadow-pixel {
+    box-shadow: 2px 2px 0px #09080e;
+  }
+
+  .shadow-pixel-sm {
+    box-shadow: 1px 1px 0px #09080e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor-blink {
+    animation: none;
+    opacity: 1;
+  }
+
+  .card-enter,
+  .note-flip,
+  .pixel-hover {
+    animation: none;
+    transition: none;
+  }
+
+  .pixel-hover:hover:not(:disabled),
+  .pixel-hover:active:not(:disabled) {
+    transform: none;
+  }
+}
